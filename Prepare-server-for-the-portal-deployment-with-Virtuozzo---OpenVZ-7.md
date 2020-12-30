@@ -27,3 +27,10 @@ centos-8-x86_64                    2020-12-30 12:56:56
 PING 8.8.8.8 (8.8.8.8) 56(84) bytes of data.
 64 bytes from 8.8.8.8: icmp_seq=1 ttl=118 time=3.05 ms
 ```
+
+4. Add port forwarding (replace X.X.X.X with container's IP and XX with required port):
+
+```
+# firewall-cmd --permanent --zone=public --add-forward-port=port=1111:proto=tcp:toport=80:toaddr=172.16.15.11
+# firewall-cmd --reload
+```
