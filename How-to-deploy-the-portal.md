@@ -191,7 +191,7 @@ learn=#
 26. Create DB structure:
 
 ```
-postgres=# create table engineers (engineer_id SERIAL PRIMARY KEY, name VARCHAR(1000) NOT NULL, email VARCHAR(1000) NULL);
+postgres=# create table engineers (engineer_id SERIAL PRIMARY KEY, name VARCHAR(1000) NOT NULL, email VARCHAR(1000) NOT NULL, employed boolean NOT NULL);
 CREATE TABLE
 
 postgres=# create table activities (activity_id SERIAL PRIMARY KEY, activity_name VARCHAR(1000) NOT NULL, description VARCHAR(1000), link VARCHAR(1000));
