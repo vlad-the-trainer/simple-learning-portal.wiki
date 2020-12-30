@@ -178,6 +178,20 @@ Type "help" for help.
 postgres=#
 ```
 
+25. Create DB:
+
+```
+postgres=# CREATE DATABASE learn;
+CREATE DATABASE
+postgres=# \c learn
+You are now connected to database "learn" as user "postgres".
+learn=#
+```
+
+26. Create DB structure:
+
+
+
 [FIX schedule_activity_id and add link column to activities]  Create DB :
 
 ALTER TABLE public.activities
@@ -185,11 +199,6 @@ ALTER TABLE public.activities
 
 ```
 
-# sudo - postgres
-# psql
-postgres=# CREATE DATABASE tls;
-postgres=# \c tls 
-You are now connected to database "tls" as user "postgres".
 
 tls=# create table engineers (engineer_id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) NULL);                                             CREATE TABLE
 
