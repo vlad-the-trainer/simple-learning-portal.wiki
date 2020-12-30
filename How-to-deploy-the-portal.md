@@ -239,3 +239,38 @@ LoadModule mpm_prefork_module modules/mod_mpm_prefork.so
 ```
 yum install php-pgsql
 ```
+
+30. Git configuration:
+
+```
+# yum install git
+# git config --global user.name "YourName"
+# git config --global user.email YourEmail
+# git config --system core.editor vim
+```
+
+31. Create new folder and get repo's content:
+
+```
+# mkdir /var/www/html/learn
+# git clone https://github.com/vlad-the-trainer/simple-learning-portal/ /var/www/html/learn
+```
+
+32. Configure apache folder. Example:
+
+```
+# cat /etc/httpd/conf/httpd.conf
+...
+Listen 80
+...
+DocumentRoot "/var/www/html/learn"
+...
+<Directory /var/www/html/learn>
+     Order allow,deny
+     Allow from all
+</Directory>
+...
+
+# apachectl configtest
+# systemctl restart httpd
+```
