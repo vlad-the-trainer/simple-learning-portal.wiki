@@ -62,30 +62,33 @@ host    all             all             ::1/128                 md5
 #  systemctl restart postgresql-12
 ```
 
-9. Enable the EPEL and PowerTools repositories which contain some of the dependencies.
+9. Enable the EPEL and PowerTools repositories which contain some of the dependencies:
 
 ```
 # dnf install epel-release
-# yum install dnf-plugins-core
+# dnf install dnf-plugins-core
 # vi /etc/yum.repos.d/CentOS-Linux-PowerTools.repo 
 # grep enabled /etc/yum.repos.d/CentOS-Linux-PowerTools.repo 
 enabled=1
 # dnf --enablerepo=powertools install pgadmin4
 ```
 
-Start and enable apache:
+10. Start and enable apache:
+
 ```
 # systemctl start httpd 
 # systemctl enable httpd 
 # systemctl status httpd
 ```
 
-create a configuration file for pgAdmin4 under the httpd configuration structure
+11. Create a configuration file for pgAdmin4 under the httpd configuration structure:
+
 ```
 cp /etc/httpd/conf.d/pgadmin4.conf.sample /etc/httpd/conf.d/pgadmin4.conf
 ```
 
-ensure that the httpd configuration syntax is ok, and restart the service.
+12. Ensure that the httpd configuration syntax is ok, and restart the service:
+
 ```
 # httpd -t 
 [Wed Dec 09 15:22:42.821392 2020] [so:warn] [pid 54117:tid 140144287971648] AH01574: module wsgi_module is already loaded, skipping 
@@ -93,13 +96,15 @@ Syntax OK
 # systemctl restart httpd
 ```
 
-create a directory for pgAdmin logs and libraries by running the following commands
+13. Create a directory for pgAdmin logs and libraries by running the following commands:
+
 ```
 # mkdir -p /var/lib/pgadmin4/ 
 # mkdir -p /var/log/pgadmin4/
 ```
 
-declare the location/path of the log file, SQLite database, session database and storage in the Python configuration file for pgAdmin in the file.
+14. Declare the location/path of the log file, SQLite database, session database and storage in the Python configuration file for pgAdmin in the file:
+
 ```
 # vi /usr/lib/python3.6/site-packages/pgadmin4-web/config_distro.py
 # tail -n4 /usr/lib/python3.6/site-packages/pgadmin4-web/config_distro.py 
@@ -109,53 +114,69 @@ SESSION_DB_PATH = '/var/lib/pgadmin4/sessions'
 STORAGE_DIR = '/var/lib/pgadmin4/storage'
 ```
 
-create a user account used to authenticate in the web interface and also create the configuration database:
+15. Create a user account used to authenticate in the web interface and also create the configuration database:
+
 ```
 # python3 /usr/lib/python3.6/site-packages/pgadmin4-web/setup.py 
 NOTE: Configuring authentication for SERVER mode. 
 Enter the email address and password to use for the initial pgAdmin user account: 
-Email address: vladislav.chepiga@datacom.com.au 
+Email address:  
 Password: 
 Retype password: 
 pgAdmin 4 - Application Initialisation 
 ======================================
 ```
 
-set the required ownership of the pgAdmin directories created recently.
+16. Set the required ownership of the pgAdmin directories created recently.
+
 ```
 # chown -R apache:apache /var/lib/pgadmin4 
 # chown -R apache:apache /var/log/pgadmin4
 ```
 
-If you have SELinux enabled, also set the correct SELinux context of the pgAdmin log directories. And allow HTTPD scripts and modules (pgAdmin in this case)to connect to the network.
+17. If SELinux is enabled, also set the correct SELinux context of the pgAdmin log directories. And allow HTTPD scripts and modules (pgAdmin in this case)to connect to the network.
+
 ```
 # chcon -t httpd_sys_rw_content_t /var/log/pgadmin4 -R 
 # chcon -t httpd_sys_rw_content_t /var/lib/pgadmin4 -R 
 # setsebool -P httpd_can_network_connect 1
 ```
 
-Restart httpd to apply changes
+18. Restart httpd to apply changes
+
 ```
 systemctl restart httpd
 ```
 
-[SKIP_THIS_STEP_IF_AZURE] If you have the firewalld service enabled and running, open port 80 and 443 in the firewall to allow traffic to the HTTPD web server as shown.
+19. If firewalld service is enabled, open port 80 and 443 in the firewall to allow traffic to the HTTPD web server:
+
 ```
 # firewall-cmd --permanent --zone public --add-port 80/tcp
 # firewall-cmd --permanent --zone public --add-port 443/tcp
 # firewall-cmd --reload
 ```
-or
-Allow port 80 and 443 in networking.
 
-Open pgAdmin via http://IP/pgadmin4/
+20. Open pgAdmin via http://IP/pgadmin4/ an type credentials specified on step #15;
 
+21. Click add new server;
 
+22. Specify "Name", fill "Comments" section and switch to "Connection" tab;
 
+23. Specify server's IP, username equal to postgres and password that has been set to this user on the step #5;
 
-Click add new server
+23. Click "Save" button;
 
+24. Go back to the command line and open psql utility under postgres, or use pgadmin panel for the followed steps:
 
+```
+# su - postgres
+Last login: Wed Dec 30 14:42:12 +08 2020 on pts/0
+[postgres@learn ~]$ psql
+psql (12.5)
+Type "help" for help.
+
+postgres=#
+```
 
 [FIX schedule_activity_id and add link column to activities]  Create DB :
 
@@ -163,6 +184,7 @@ ALTER TABLE public.activities
     ADD COLUMN link text;
 
 ```
+
 # sudo - postgres
 # psql
 postgres=# CREATE DATABASE tls;
