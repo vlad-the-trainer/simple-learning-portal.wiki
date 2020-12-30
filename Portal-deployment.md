@@ -190,65 +190,41 @@ learn=#
 
 26. Create DB structure:
 
-
-
-[FIX schedule_activity_id and add link column to activities]  Create DB :
-
-ALTER TABLE public.activities
-    ADD COLUMN link text;
-
 ```
-
-
-tls=# create table engineers (engineer_id SERIAL PRIMARY KEY, name VARCHAR(100) NOT NULL, email VARCHAR(100) NULL);                                             CREATE TABLE
-
-tls=# create table scheduled_activities (schedule_activity_id SERIAL PRIMARY KEY, activity_id integer NOT NULL, engineer_id integer NOT NULL, eta timestamp, done BOOLEAN DEFAULT FALSE, completion_date timestamp); 
+postgres=# create table engineers (engineer_id SERIAL PRIMARY KEY, name VARCHAR(1000) NOT NULL, email VARCHAR(1000) NULL);
 CREATE TABLE
 
-tls=# create table activities (activity_id SERIAL PRIMARY KEY, activity_name VARCHAR(100) NOT NULL, description VARCHAR(100)); 
+postgres=# create table activities (activity_id SERIAL PRIMARY KEY, activity_name VARCHAR(1000) NOT NULL, description VARCHAR(1000), link VARCHAR(1000));
 CREATE TABLE
 
-tls=# ALTER TABLE scheduled_activities add constraint fk_scheduled_activities_to_activities FOREIGN KEY (activity_id) REFERENCES activities (activity_id); 
+postgres=# create table scheduled_activities (scheduled_activity_id SERIAL PRIMARY KEY, activity_id integer NOT NULL, engineer_id integer NOT NULL, eta timestamp, done BOOLEAN DEFAULT FALSE, completion_date timestamp);
+CREATE TABLE
+
+postgres=# ALTER TABLE scheduled_activities add constraint fk_scheduled_activities_to_activities FOREIGN KEY (activity_id) REFERENCES activities (activity_id);
 ALTER TABLE
 
-tls=# ALTER TABLE scheduled_activities add constraint fk_scheduled_activities_to_engineers FOREIGN KEY (engineer_id) REFERENCES engineers (engineer_id); 
+postgres=# ALTER TABLE scheduled_activities add constraint fk_scheduled_activities_to_engineers FOREIGN KEY (engineer_id) REFERENCES engineers (engineer_id);
 ALTER TABLE
 
-tls=# CREATE SEQUENCE engineer_id_sequence start 1 increment 1; 
+postgres=# CREATE SEQUENCE engineer_id_sequence start 1 increment 1;
 CREATE SEQUENCE
 
-tls=# insert into engineers values (nextval('engineer_id_sequence'), 'Vasisualij Lokhankin', 'vasis@datacom.com.au'); 
-INSERT 0 1 
-tls=# insert into engineers values (nextval('engineer_id_sequence'), 'Muhammad Prepodobnyj', 'muhammad@datacom.com.au'); 
-INSERT 0 1
-
-
-tls=# CREATE SEQUENCE activity_id_sequence start 1 increment 1; 
-CREATE SEQUENCE 
-tls=# insert into activities values (nextval('activity_id_sequence'), 'initial APS training', 'Covers APS technology basics'); 
-INSERT 0 1 
-tls=# insert into activities values (nextval('activity_id_sequence'), 'advanced APS training', 'Provide additional info about APS technology'); 
-INSERT 0 1 
-tls=# insert into activities values (nextval('activity_id_sequence'), 'python API training', 'Demonstrate how to use python to automate CBC tasks'); 
-INSERT 0 1
-
-tls=# CREATE SEQUENCE scheduled_activity_id_sequence start 1 increment 1; 
+postgres=# CREATE SEQUENCE activity_id_sequence start 1 increment 1;
 CREATE SEQUENCE
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 1, 1, '2020-11-28 23:59:59', 'true', '2020-11-26 00:00:00'); 
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 2, 1, '2020-12-03 23:59:59', 'true', '2020-12-01 00:00:00'); 
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 3, 1, '2020-12-10 23:59:59'); 
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 1, 2, '2020-11-28 23:59:59', 'true', '2020-12-01 00:00:00'); 
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 2, 2, '2020-12-03 23:59:59'); 
-tls=# insert into scheduled_activities values (nextval('scheduled_activity_id_sequence'), 3, 2, '2020-12-10 23:59:59'); 
+
+postgres=# CREATE SEQUENCE scheduled_activity_id_sequence start 1 increment 1;
+CREATE SEQUENCE
 ```
 
-Install php packages:
+27. Install php packages:
+
 ```
-# yum install php php-cli php-json php-gd php-mbstring php-pdo
-systemctl restart httpd
+# dnf install php php-cli php-json php-gd php-mbstring php-pdo
+# systemctl restart httpd
 ```
 
-Change mpm module settings:
+28. Change mpm module settings:
+
 ```
 # vi /etc/httpd/conf.modules.d/00-mpm.conf 
 [root@tls-dashboard-test-2 html]# tail -n2 /etc/httpd/conf.modules.d/00-mpm.conf 
@@ -258,7 +234,8 @@ LoadModule mpm_prefork_module modules/mod_mpm_prefork.so
 # systemctl restart httpd
 ```
   
-Install PHP PostgreSQL interface:
+29. Install PHP PostgreSQL interface:
+
 ```
 yum install php-pgsql
 ```
